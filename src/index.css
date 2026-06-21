@@ -1,0 +1,107 @@
+/* ============================================================
+   ShopBilling - Tailwind CSS v4 Entry Point
+   Using Google Sans Flex (self-hosted variable font)
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ============================================================
+   SELF-HOSTED FONT - Google Sans Flex (Variable)
+   This is a single variable font that covers all weights (100-900)
+   Works 100% offline since it's bundled with the app
+   ============================================================ */
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 100 900; /* Variable font - all weights */
+  font-display: swap;
+  src: url('/fonts/GoogleSansFlex.ttf') format('truetype');
+}
+
+/* ============================================================
+   CUSTOM THEME
+   ============================================================ */
+@theme {
+  /* Primary brand color palette (blue) */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Font family - Google Sans Flex */
+  --font-sans: 'Google Sans Flex', system-ui, -apple-system, sans-serif;
+
+  /* Custom animations */
+  --animate-slide-in: slide-in 0.25s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+}
+
+/* Keyframes */
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+
+  /* Large touch targets for shop counter use */
+  button, input, select, textarea {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+    font-family: var(--font-sans);
+  }
+
+  /* Better number rendering for prices */
+  .font-mono {
+    font-family: 'Google Sans Flex', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print { display: none !important; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
